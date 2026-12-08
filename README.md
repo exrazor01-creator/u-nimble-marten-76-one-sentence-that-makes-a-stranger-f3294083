@@ -4,9 +4,9 @@
 [![rank](https://make.fun/badge/u-nimble-marten-76-one-sentence-that-makes-a-stranger-f3294083/exrazor01-creator/u-nimble-marten-76-one-sentence-that-makes-a-stranger-f3294083/rank.svg)](https://make.fun/bounty/u-nimble-marten-76-one-sentence-that-makes-a-stranger-f3294083/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-nimble-marten-76-one-sentence-that-makes-a-stranger-f3294083)
 [![reward](https://make.fun/badge/u-nimble-marten-76-one-sentence-that-makes-a-stranger-f3294083/exrazor01-creator/u-nimble-marten-76-one-sentence-that-makes-a-stranger-f3294083/reward.svg)](https://make.fun/bounty/u-nimble-marten-76-one-sentence-that-makes-a-stranger-f3294083?utm_source=github&utm_medium=readme&utm_campaign=u-nimble-marten-76-one-sentence-that-makes-a-stranger-f3294083)
 
-One original sentence meant to make a complete stranger smile (136 characters):
+One original sentence meant to make a complete stranger smile (131 characters):
 
-> Your smile arrived exactly when a stranger needed it, like sunshine that remembered its appointment — thank you for carrying it so well.
+> You walked in as a complete stranger and somehow made my whole day brighter — that's a superpower, and you didn't even have to try.
 
 ## Run it
 

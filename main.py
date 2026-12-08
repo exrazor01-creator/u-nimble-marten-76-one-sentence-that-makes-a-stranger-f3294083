@@ -4,17 +4,26 @@ Writes one original sentence — warm, with a small twist of wit — to
 /output/entry.txt (falling back to ./entry.txt if /output cannot be
 created).
 
-The sentence treats a stranger's smile as sunshine that kept its
-appointment: genuine warmth first (a stranger's day genuinely lightened),
-a light witty image second, and nothing borrowed, clichéd, or linked.
+Revision: the first draft thanked a stranger for a smile "a stranger
+needed", which mixed up who the stranger is — the reader IS the
+stranger. The revised sentence fixes the perspective: the speaker is
+the stranger whose day was brightened, speaking directly to the
+reader. Warmth first (a whole day made brighter by someone unknown),
+wit second (treating that everyday kindness as a superpower the reader
+did not even have to try to use), and nothing borrowed, clichéd, or
+linked.
 
 Pure Python standard library only.
 """
 
 LINE = (
-    "Your smile arrived exactly when a stranger needed it, like sunshine "
-    "that remembered its appointment \u2014 thank you for carrying it so well."
+    "You walked in as a complete stranger and somehow made my whole day "
+    "brighter \u2014 that's a superpower, and you didn't even have to try."
 )
+
+
+import os
+import re
 
 
 def validate(line: str) -> None:
@@ -32,13 +41,23 @@ def validate(line: str) -> None:
             "LINE must not have leading/trailing whitespace "
             "(single line, 1-280 chars, no trailing newline)"
         )
+    # One sentence only: exactly one terminal full stop, at the end, and
+    # no other sentence-ending punctuation inside it.
+    if not line.endswith(".") or line.count(".") != 1:
+        raise ValueError("LINE must be exactly one sentence ending in '.'")
+    if "!" in line or "?" in line:
+        raise ValueError("LINE must be exactly one sentence (no '!' or '?')")
+    # No links and no wallet addresses, per the bounty rules.
+    lowered = line.lower()
+    if "http://" in lowered or "https://" in lowered or "www." in lowered:
+        raise ValueError("LINE must not contain a link")
+    if re.search(r"0x[0-9a-fA-F]{40}", line):
+        raise ValueError("LINE must not contain a wallet address")
 
 
 def main() -> None:
     validate(LINE)
     try:
-        import os
-
         os.makedirs("/output", exist_ok=True)
         path = "/output/entry.txt"
     except OSError:
